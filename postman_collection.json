@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "School Management API",
+    "description": "Postman collection for School Management API deployed on Railway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://school-management-production-9edf.up.railway.app",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        },
+        "description": "Check if the API is running"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "status": "OK",
+          "code": 200,
+          "body": "{\"message\": \"School Management API is running 🚀\"}"
+        }
+      ]
+    },
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Greenwood High School\",\n  \"address\": \"123 Main Street, Springfield\",\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/addSchool",
+          "host": ["{{baseUrl}}"],
+          "path": ["addSchool"]
+        },
+        "description": "Add a new school with name, address, latitude and longitude"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Greenwood High School\",\n    \"address\": \"123 Main Street, Springfield\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "List Schools",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/listSchools?latitude=40.7128&longitude=-74.0060",
+          "host": ["{{baseUrl}}"],
+          "path": ["listSchools"],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "40.7128",
+              "description": "User's current latitude"
+            },
+            {
+              "key": "longitude",
+              "value": "-74.0060",
+              "description": "User's current longitude"
+            }
+          ]
+        },
+        "description": "List all schools sorted by proximity to the given latitude and longitude"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Greenwood High School\",\n      \"address\": \"123 Main Street, Springfield\",\n      \"latitude\": 40.7128,\n      \"longitude\": -74.0060,\n      \"distance\": 0.0\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}
